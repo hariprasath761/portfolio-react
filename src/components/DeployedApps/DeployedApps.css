@@ -1,0 +1,265 @@
+.deployed-apps-section {
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.deployed-apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 60px;
+}
+
+.deployed-app-card {
+    background: rgba(26, 26, 46, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.deployed-app-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--secondary), var(--accent));
+}
+
+.deployed-app-card:hover {
+    border-color: rgba(0, 217, 255, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 217, 255, 0.15);
+}
+
+/* App Icon */
+.app-icon-wrapper {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.app-icon {
+    width: 90px;
+    height: 90px;
+    border-radius: 22px;
+    object-fit: cover;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.deployed-app-card:hover .app-icon {
+    transform: scale(1.08);
+}
+
+.app-downloads {
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gradient-accent);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+/* App Details */
+.app-details {
+    flex: 1;
+    margin-bottom: 20px;
+}
+
+.app-name {
+    color: white;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.app-description {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.app-company {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.company-label {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.company-name {
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Store Links */
+.store-links {
+    display: flex;
+    gap: 12px;
+}
+
+.store-link {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.store-link.playstore {
+    background: linear-gradient(135deg, #34a853, #0f9d58);
+}
+
+.store-link.playstore:hover {
+    box-shadow: 0 8px 25px rgba(52, 168, 83, 0.4);
+}
+
+.store-link.appstore {
+    background: linear-gradient(135deg, #007aff, #5856d6);
+}
+
+.store-link.appstore:hover {
+    box-shadow: 0 8px 25px rgba(0, 122, 255, 0.4);
+}
+
+/* Stats Banner */
+.store-stats {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    padding: 35px 50px;
+    background: rgba(26, 26, 46, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+}
+
+.store-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.store-stat-number {
+    font-size: 2rem;
+    font-weight: 800;
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.store-stat-label {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.store-stat-divider {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+    .deployed-apps-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .store-stats {
+        gap: 30px;
+        padding: 30px 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .deployed-apps-grid {
+        grid-template-columns: 1fr;
+        max-width: 350px;
+        margin-left: auto;
+        margin-right: auto;
+        gap: 20px;
+    }
+
+    .store-stats {
+        flex-wrap: wrap;
+        gap: 25px;
+        padding: 25px 30px;
+    }
+
+    .store-stat-divider {
+        display: none;
+    }
+
+    .store-stat {
+        min-width: 100px;
+    }
+
+    .store-stat-number {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .deployed-app-card {
+        padding: 24px 20px;
+    }
+
+    .app-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 18px;
+    }
+
+    .app-name {
+        font-size: 1.1rem;
+    }
+
+    .store-link {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+    }
+
+    .store-stats {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .store-stat-number {
+        font-size: 1.4rem;
+    }
+
+    .store-stat-label {
+        font-size: 0.75rem;
+    }
+}
